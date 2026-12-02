@@ -72,7 +72,7 @@ export function BrandHeaderMark({
   )
 }
 
-/** Frame of every page: Clerk-inspired elevated card, vertical side badge, language dropdown, and theme toggle. */
+/** Frame of every page: elevated card with a "secured by" strip, language dropdown and theme toggle. */
 export async function Shell({
   context,
   title,
@@ -139,19 +139,6 @@ export async function Shell({
             unstyledCard ? "max-w-4xl" : wide ? "max-w-2xl" : "max-w-[400px]"
           )}
         >
-          {/* Clerk-style vertical "Secured by opngw" side tab on the upper-left edge of the card. */}
-          <div
-            className={cn(
-              "pointer-events-none absolute top-2 right-full z-0 hidden h-8 w-max origin-bottom-right -rotate-90 items-center gap-2 rounded-t-lg bg-primary px-3.5 text-[0.7rem] font-medium tracking-[0.01em] whitespace-nowrap text-white shadow-[0_-2px_10px_rgba(0,0,0,0.12)] select-none",
-              wide || unstyledCard
-                ? "lg:inline-flex"
-                : "min-[480px]:inline-flex"
-            )}
-          >
-            <span className="shrink-0 opacity-95">{t("shell.securedBy")}</span>
-            <OpngwLogo size="xs" lightInk="white" darkInk="white" />
-          </div>
-
           <div className="relative z-10 w-full overflow-hidden rounded-[calc(var(--radius)*2.2)] border border-border/80 bg-muted/70 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.08),0_4px_12px_-2px_rgba(0,0,0,0.04)] dark:border-white/[0.08] dark:bg-muted/40 dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.04)]">
             {unstyledCard ? (
               children
@@ -159,15 +146,7 @@ export async function Shell({
               <>
                 <section
                   className={cn(
-                    "bg-card px-7 py-8 text-card-foreground sm:px-9 sm:py-9",
-                    footer
-                      ? "rounded-b-[calc(var(--radius)*2)] border-b border-border/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] dark:border-white/[0.08] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
-                      : cn(
-                          "rounded-b-[calc(var(--radius)*2)] border-b border-border/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] dark:border-white/[0.08] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)]",
-                          wide
-                            ? "lg:rounded-b-none lg:border-b-0 lg:shadow-none"
-                            : "min-[480px]:rounded-b-none min-[480px]:border-b-0 min-[480px]:shadow-none"
-                        )
+                    "rounded-b-[calc(var(--radius)*2)] border-b border-border/80 bg-card px-7 py-8 text-card-foreground shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] sm:px-9 sm:py-9 dark:border-white/[0.08] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
                   )}
                 >
                   <header className={cn("flex flex-col", children && "mb-6")}>
@@ -189,23 +168,19 @@ export async function Shell({
                 </section>
 
                 {footer && (
-                  <div
-                    className={cn(
-                      "flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 border-b border-border/60 px-6 py-4 text-[0.8125rem] dark:border-white/[0.06]",
-                      wide ? "lg:border-b-0" : "min-[480px]:border-b-0"
-                    )}
-                  >
+                  <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 border-b border-border/60 px-6 py-4 text-[0.8125rem] dark:border-white/[0.06]">
                     {footer}
                   </div>
                 )}
               </>
             )}
 
-            {/* Mobile fallback when the viewport is too narrow for the protruding side tab. */}
+            {/* "Secured by opngw" below the card's content, on every screen size. */}
             <div
               className={cn(
-                "flex items-center justify-center gap-2 border-t border-border/60 px-6 py-3.5 text-xs text-muted-foreground/85 dark:border-white/[0.06]",
-                wide || unstyledCard ? "lg:hidden" : "min-[480px]:hidden"
+                "flex items-center justify-center gap-2 px-6 py-3.5 text-xs text-muted-foreground/85",
+                unstyledCard &&
+                  "border-t border-border/60 dark:border-white/[0.06]"
               )}
             >
               <span>{t("shell.securedBy")}</span>
