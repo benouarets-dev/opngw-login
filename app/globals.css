@@ -1,0 +1,118 @@
+@import "@cloudflare/kumo/styles/tailwind";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-link: var(--link);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-page: var(--page);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-kumo-canvas);
+  --foreground: var(--text-color-kumo-default);
+  --card: var(--color-kumo-base);
+  --card-foreground: var(--text-color-kumo-default);
+  --popover: var(--color-kumo-base);
+  --popover-foreground: var(--text-color-kumo-default);
+  --primary: var(--brand-primary, var(--color-kumo-brand));
+  --primary-foreground: var(--brand-on-primary, white);
+  --link: var(--brand-primary, var(--text-color-kumo-link));
+  --page: var(--brand-page, var(--color-kumo-canvas));
+  --secondary: var(--color-kumo-fill);
+  --secondary-foreground: var(--text-color-kumo-default);
+  --muted: var(--color-kumo-recessed);
+  --muted-foreground: var(--text-color-kumo-subtle);
+  --accent: var(--color-kumo-tint);
+  --accent-foreground: var(--text-color-kumo-strong);
+  --destructive: var(--color-kumo-danger);
+  --border: var(--color-kumo-hairline);
+  --input: var(--color-kumo-line);
+  --ring: var(--color-kumo-focus);
+  --radius: var(--brand-radius, 0.5rem);
+}
+
+.dark {
+  --primary: var(
+    --brand-primary-dark,
+    var(--brand-primary, var(--color-kumo-brand))
+  );
+  --primary-foreground: var(
+    --brand-on-primary-dark,
+    var(--brand-on-primary, white)
+  );
+  --link: var(
+    --brand-primary-dark,
+    var(--brand-primary, var(--text-color-kumo-link))
+  );
+  --page: var(--brand-page-dark, var(--color-kumo-canvas));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-page text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Next dev appends its toolbar as a block-level script after the page. Keep it out of document flow. */
+script[data-nextjs-dev-overlay="true"] {
+  position: fixed !important;
+  right: 0;
+  bottom: 0;
+}
+
+.login-backdrop {
+  background-image: radial-gradient(
+    ellipse 85% 55% at 50% -12%,
+    color-mix(in oklch, var(--primary) 7%, transparent),
+    transparent 70%
+  );
+}
+
+.dark .login-backdrop {
+  background-image: radial-gradient(
+    ellipse 85% 55% at 50% -12%,
+    color-mix(in oklch, var(--primary) 11%, transparent),
+    transparent 70%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+  }
+}
