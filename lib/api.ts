@@ -161,8 +161,24 @@ export const getContext = cache(async (): Promise<Context | null> => {
   if (id) query.set("request", id)
   if (invitation) query.set("invitation", invitation)
   try {
-    return await api<Context>(`/context?${query}`)
+    return normalize(await api<Context>(`/context?${query}`))
   } catch {
     return null
   }
 })
+
+/** Fills optional parts of a context; anything that is not a context (wrong upstream) is `null`. */
+export function normalize(context: Context | null | undefined): Context | null {
+  if (
+    !context ||
+    typeof context !== "object" ||
+    typeof context.realm !== "string"
+  )
+    return null
+  return {
+    ...context,
+    branding: context.branding ?? {},
+    assets: context.assets ?? {},
+    providers: context.providers ?? [],
+  }
+}

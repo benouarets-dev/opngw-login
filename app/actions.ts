@@ -141,7 +141,7 @@ export async function signInWithCode(
   } catch (error) {
     return message(error, "signIn.recoveryFailed")
   }
-  redirect(next.redirect)
+  redirect(after(next.redirect, formData))
 }
 
 export async function passkeyStart(): Promise<Started> {
