@@ -144,11 +144,11 @@ export async function AuthShell({
               <SecuredBy />
             </>
           ) : (
-            <Card className="gap-6 pt-8 shadow-lg shadow-black/5 dark:shadow-black/40">
+            <Card className="gap-6 pt-8 shadow-xs">
               <CardHeader className="gap-1.5 px-6 sm:px-8">
                 <BrandMark context={context} className="mb-4" />
                 {title && (
-                  <h1 className="text-xl font-semibold tracking-tight wrap-anywhere">
+                  <h1 className="text-2xl font-semibold tracking-tight wrap-anywhere">
                     {title}
                   </h1>
                 )}
@@ -168,7 +168,7 @@ export async function AuthShell({
                   )}
                 </CardContent>
               )}
-              <CardFooter className="justify-center py-3">
+              <CardFooter className="justify-center bg-transparent py-3">
                 <SecuredBy />
               </CardFooter>
             </Card>
