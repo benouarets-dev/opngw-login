@@ -12,7 +12,9 @@ export function proxy(request: NextRequest) {
   const csp = [
     "default-src 'none'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    `style-src 'self' 'nonce-${nonce}'`,
+    // Development: the Next.js dev overlay injects <style> without a nonce (a nonce would disable
+    // 'unsafe-inline'); production keeps nonce-only styles.
+    isDev ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
     // Colors of the brand are style attributes; inline <style> and <script> stay blocked.
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data:",
