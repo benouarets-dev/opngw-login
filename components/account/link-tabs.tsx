@@ -1,45 +1,55 @@
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import Link from "next/link"
 
-/** Tabs whose state is the URL (`?tab=`): links, not buttons; a reload keeps the tab. */
+import { cn } from "@/lib/utils"
+
+/**
+ * Tabs of a page whose state is the URL (`?tab=` or sub-paths), in the style of the Vercel and
+ * Supabase dashboards: a hairline across the full width, muted labels, the current tab in the
+ * foreground with a 2px underline, optional counts; links, so a reload keeps the tab.
+ */
 export function LinkTabs({
   value,
-  label,
   tabs,
+  label,
+  className,
 }: {
   value: string
-  label: string
-  tabs: {
-    value: string
-    label: React.ReactNode
-    href: string
-    badge?: number
-  }[]
+  tabs: { value: string; label: React.ReactNode; href: string; badge?: number }[]
+  /** Accessible name of the tab list. */
+  label?: string
+  className?: string
 }) {
   return (
-    <Tabs value={value}>
-      <TabsList
-        variant="line"
-        aria-label={label}
-        className="w-full justify-start overflow-x-auto border-b"
-      >
-        {tabs.map((tab) => (
-          <TabsTrigger
+    <nav
+      aria-label={label}
+      className={cn(
+        "-mt-2 flex w-full gap-1 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        className
+      )}
+    >
+      {tabs.map((tab) => {
+        const active = tab.value === value
+        return (
+          <Link
             key={tab.value}
-            value={tab.value}
-            className="flex-none"
-            nativeButton={false}
-            render={<a href={tab.href} />}
+            href={tab.href}
+            scroll={false}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "relative flex shrink-0 items-center gap-2 rounded-md px-3 py-2.5 text-sm whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              "after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors",
+              active && "font-medium text-foreground after:bg-foreground"
+            )}
           >
             {tab.label}
-            {tab.badge ? (
-              <Badge variant="secondary" className="tabular-nums">
+            {tab.badge !== undefined && tab.badge > 0 && (
+              <span className="rounded-full bg-muted px-1.5 py-px text-xs font-medium text-muted-foreground tabular-nums">
                 {tab.badge}
-              </Badge>
-            ) : null}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-    </Tabs>
+              </span>
+            )}
+          </Link>
+        )
+      })}
+    </nav>
   )
 }
