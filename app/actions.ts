@@ -48,6 +48,7 @@ async function message(
     conflict: "join.exists",
     wrong_code: "code.wrong",
     start_again: "code.again",
+    sso_required: "signIn.ssoRequired",
   }
   const key = error instanceof ApiError ? codes[error.code] : undefined
   return { error: t(key ?? fallback) }
@@ -86,7 +87,12 @@ export async function signInWithPassword(
       error: (await getT())("signIn.invalidEmail"),
     }
   }
-  if (formData.get("intent") !== "sign-in") return { step: "password", email }
+  if (formData.get("intent") !== "sign-in") {
+    // Home realm discovery: addresses of an organization with SSO go to its provider.
+    const found = await discoverSso(email, formData)
+    if (found?.enforced) redirect(found.redirect)
+    return { step: "password", email, sso: found?.redirect }
+  }
 
   let next: Next
   try {
@@ -108,6 +114,34 @@ export async function signInWithPassword(
       `/code?${new URLSearchParams({ step: next.second_step, request: requestId(formData) ?? "", invitation: text(formData, "invitation") })}`
     )
   redirect(after(next.redirect, formData))
+}
+
+type Discovered = { redirect: string; enforced: boolean }
+
+/** The provider of the address's organization (enterprise SSO), if it has one. */
+async function discoverSso(
+  email: string,
+  formData: FormData
+): Promise<Discovered | undefined> {
+  try {
+    return await apiWithSession<Discovered | undefined>("/sso/discover", {
+      email,
+      request: requestId(formData),
+    })
+  } catch {
+    return undefined
+  }
+}
+
+/** Single sign-on by the address, where passwords are switched off. */
+export async function signInWithSso(
+  _state: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const email = text(formData, "email")
+  const found = await discoverSso(email, formData)
+  if (!found) return { error: (await getT())("signIn.ssoNone") }
+  redirect(found.redirect)
 }
 
 /** The code of the authenticator app after the password. */

@@ -1,13 +1,18 @@
 "use client"
 
-import { AlertCircleIcon, ArrowRightIcon, PencilIcon } from "lucide-react"
+import {
+  AlertCircleIcon,
+  ArrowRightIcon,
+  Building2Icon,
+  PencilIcon,
+} from "lucide-react"
 import * as React from "react"
 
 import { signInWithPassword } from "@/app/actions"
 import { SubmitButton } from "@/components/auth/action-form"
 import { PasswordInput } from "@/components/auth/password-input"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -143,6 +148,16 @@ export function PasswordSignIn({
         </SubmitButton>
         {error}
       </form>
+      {state.sso && (
+        // The organization's provider; passwords stay as a fallback.
+        <a
+          href={state.sso}
+          className={buttonVariants({ variant: "outline", size: "lg" })}
+        >
+          <Building2Icon data-icon="inline-start" />
+          {t("signIn.sso")}
+        </a>
+      )}
     </div>
   )
 }

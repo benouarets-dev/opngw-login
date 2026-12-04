@@ -32,6 +32,8 @@ export interface Context {
   login_hint: string | null
   user: string | null
   providers: { id: string; name: string; sign_up: boolean }[]
+  /** Whether organizations of the directory sign in by SSO (enterprise SSO). */
+  sso?: boolean
 }
 
 export interface Invitation {
@@ -61,6 +63,8 @@ export interface PasswordSignInState {
   step: "email" | "password"
   email: string
   error?: string
+  /** Address of the organization's provider (enterprise SSO with fallback). */
+  sso?: string
 }
 
 export interface Me {

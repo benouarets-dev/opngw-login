@@ -25,6 +25,15 @@ export const de: Messages = {
   "signIn.useProvider": "Weiter mit {provider}",
   "signIn.federationFailed":
     "Die Anmeldung beim Anbieter ist fehlgeschlagen. Versuche es erneut oder wähle eine andere Anmeldemethode.",
+  "signIn.sso": "Weiter mit Single Sign-on",
+  "signIn.ssoEmail": "Geschäftliche E-Mail",
+  "signIn.ssoFailed":
+    "Die Anmeldung über deine Organisation ist fehlgeschlagen. Versuche es erneut oder wende dich an deine IT.",
+  "signIn.ssoTested":
+    "Der Single-Sign-on-Test war erfolgreich. Du kannst diese Seite schließen.",
+  "signIn.ssoRequired":
+    "Deine Organisation verlangt Single Sign-on. Melde dich über Single Sign-on an.",
+  "signIn.ssoNone": "Für diese Adresse ist kein Single Sign-on eingerichtet.",
   "signIn.passkeyFailed": "Der Passkey wurde nicht akzeptiert.",
   "signIn.cancelled": "Die Passkey-Abfrage wurde abgebrochen.",
   "signIn.unsupported": "Dieser Browser unterstützt keine Passkeys.",

@@ -1,7 +1,12 @@
 import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react"
 import type { Metadata } from "next"
 
-import { passkeyFinish, passkeyStart, signInWithCode } from "@/app/actions"
+import {
+  passkeyFinish,
+  passkeyStart,
+  signInWithCode,
+  signInWithSso,
+} from "@/app/actions"
 import { ActionForm } from "@/components/auth/action-form"
 import { TextField } from "@/components/auth/fields"
 import { PasskeyForm } from "@/components/auth/passkey-form"
@@ -104,6 +109,18 @@ export default async function SignInPage({
           <AlertDescription>{t("signIn.federationFailed")}</AlertDescription>
         </Alert>
       )}
+      {first(params.sso) === "failed" && (
+        <Alert variant="destructive" role="alert">
+          <TriangleAlertIcon />
+          <AlertDescription>{t("signIn.ssoFailed")}</AlertDescription>
+        </Alert>
+      )}
+      {first(params.sso) === "tested" && (
+        <Alert role="status">
+          <CircleCheckIcon className="text-success" />
+          <AlertDescription>{t("signIn.ssoTested")}</AlertDescription>
+        </Alert>
+      )}
       {(done === "reset" || done === "email") && (
         <Alert role="status">
           <CircleCheckIcon className="text-success" />
@@ -125,6 +142,26 @@ export default async function SignInPage({
       ) : (
         <>
           {methods}
+          {context.sso && (
+            <ActionForm
+              action={signInWithSso}
+              submit={t("signIn.sso")}
+              variant="outline"
+              submitClassName="w-full"
+            >
+              {hidden}
+              <TextField
+                id="sso-email"
+                name="email"
+                type="email"
+                label={t("signIn.ssoEmail")}
+                placeholder={t("signIn.emailPlaceholder")}
+                autoComplete="username"
+                defaultValue={context.login_hint ?? ""}
+                required
+              />
+            </ActionForm>
+          )}
           {forgot && <div className="text-center">{forgot}</div>}
         </>
       )}

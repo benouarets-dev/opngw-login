@@ -23,6 +23,15 @@ export const en = {
   "signIn.useProvider": "Continue with {provider}",
   "signIn.federationFailed":
     "Sign-in with the provider failed. Try again or choose another sign-in method.",
+  "signIn.sso": "Continue with single sign-on",
+  "signIn.ssoEmail": "Work email",
+  "signIn.ssoFailed":
+    "Single sign-on with your organization failed. Try again or ask your IT.",
+  "signIn.ssoTested":
+    "The single sign-on test succeeded. You can close this page.",
+  "signIn.ssoRequired":
+    "Your organization requires single sign-on. Continue with single sign-on.",
+  "signIn.ssoNone": "Single sign-on is not set up for this address.",
   "signIn.passkeyFailed": "The passkey was not accepted.",
   "signIn.cancelled": "The passkey prompt was cancelled.",
   "signIn.unsupported": "This browser does not support passkeys.",
