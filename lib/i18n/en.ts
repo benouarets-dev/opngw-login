@@ -32,6 +32,53 @@ export const en = {
   "signIn.ssoRequired":
     "Your organization requires single sign-on. Continue with single sign-on.",
   "signIn.ssoNone": "Single sign-on is not set up for this address.",
+  "ssoSetup.title": "Set up single sign-on",
+  "ssoSetup.for": "for {organization}",
+  "ssoSetup.expired":
+    "This setup link is invalid or has expired. Ask for a new one.",
+  "ssoSetup.notYet":
+    "The TXT record was not found yet. DNS changes can take a while.",
+  "ssoSetup.provider": "Your identity provider",
+  "ssoSetup.providerHint":
+    "Register these values at your identity provider, then save the connection below and run a test sign-in.",
+  "ssoSetup.entityId": "SAML entity ID (audience)",
+  "ssoSetup.acs": "SAML assertion consumer service URL (POST)",
+  "ssoSetup.redirectUri": "OpenID Connect redirect URI",
+  "ssoSetup.test": "Test sign-in",
+  "ssoSetup.testOk": "Last test succeeded for {subject}.",
+  "ssoSetup.testFailed": "Last test failed: {error}",
+  "ssoSetup.connection": "Connection",
+  "ssoSetup.connectionHint":
+    "SAML: paste the metadata XML. OpenID Connect: issuer, client ID and secret.",
+  "ssoSetup.enabled": "The connection is switched on.",
+  "ssoSetup.protocol": "Protocol",
+  "ssoSetup.metadata": "SAML metadata (XML)",
+  "ssoSetup.issuer": "OpenID Connect issuer",
+  "ssoSetup.clientId": "Client ID",
+  "ssoSetup.clientSecret": "Client secret",
+  "ssoSetup.secretKept": "A secret is stored. Leave empty to keep it.",
+  "ssoSetup.certificate": "Signing certificate {subject}, valid until {date}",
+  "ssoSetup.enable": "Switch on",
+  "ssoSetup.enableHint":
+    "The test succeeded. Switch the connection on so that your people are sent to your identity provider.",
+  "ssoSetup.domains": "Domains",
+  "ssoSetup.domainsHint":
+    "Addresses of verified domains are sent to your identity provider. Create the TXT record shown, then verify.",
+  "ssoSetup.addDomain": "Add domain",
+  "ssoSetup.domain": "Domain",
+  "ssoSetup.verified": "Verified",
+  "ssoSetup.unverified": "Not verified",
+  "ssoSetup.recordName": "TXT record name",
+  "ssoSetup.recordValue": "TXT record value",
+  "ssoSetup.verify": "Verify {domain}",
+  "ssoSetup.scim": "Provisioning (SCIM 2.0)",
+  "ssoSetup.scimHint":
+    "Let your identity provider create, update and deactivate people and groups.",
+  "ssoSetup.scimCreate": "Create SCIM token",
+  "ssoSetup.scimUrl": "SCIM base URL",
+  "ssoSetup.scimShown":
+    "SCIM token for your identity provider. It is shown only once.",
+  "ssoSetup.enforced": "Your people sign in with single sign-on only.",
   "signIn.passkeyFailed": "The passkey was not accepted.",
   "signIn.cancelled": "The passkey prompt was cancelled.",
   "signIn.unsupported": "This browser does not support passkeys.",

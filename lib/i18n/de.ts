@@ -34,6 +34,55 @@ export const de: Messages = {
   "signIn.ssoRequired":
     "Deine Organisation verlangt Single Sign-on. Melde dich über Single Sign-on an.",
   "signIn.ssoNone": "Für diese Adresse ist kein Single Sign-on eingerichtet.",
+  "ssoSetup.title": "Single Sign-on einrichten",
+  "ssoSetup.for": "für {organization}",
+  "ssoSetup.expired":
+    "Dieser Einrichtungslink ist ungültig oder abgelaufen. Fordere einen neuen an.",
+  "ssoSetup.notYet":
+    "Der TXT-Eintrag wurde noch nicht gefunden. DNS-Änderungen können etwas dauern.",
+  "ssoSetup.provider": "Dein Identitätsanbieter",
+  "ssoSetup.providerHint":
+    "Trage diese Werte bei deinem Identitätsanbieter ein, speichere dann die Verbindung und führe eine Testanmeldung durch.",
+  "ssoSetup.entityId": "SAML-Entity-ID (Audience)",
+  "ssoSetup.acs": "SAML-Assertion-Consumer-Service-URL (POST)",
+  "ssoSetup.redirectUri": "OpenID-Connect-Redirect-URI",
+  "ssoSetup.test": "Testanmeldung",
+  "ssoSetup.testOk": "Letzter Test erfolgreich für {subject}.",
+  "ssoSetup.testFailed": "Letzter Test fehlgeschlagen: {error}",
+  "ssoSetup.connection": "Verbindung",
+  "ssoSetup.connectionHint":
+    "SAML: Metadaten-XML einfügen. OpenID Connect: Issuer, Client-ID und Secret.",
+  "ssoSetup.enabled": "Die Verbindung ist eingeschaltet.",
+  "ssoSetup.protocol": "Protokoll",
+  "ssoSetup.metadata": "SAML-Metadaten (XML)",
+  "ssoSetup.issuer": "OpenID-Connect-Issuer",
+  "ssoSetup.clientId": "Client-ID",
+  "ssoSetup.clientSecret": "Client-Secret",
+  "ssoSetup.secretKept":
+    "Ein Secret ist gespeichert. Leer lassen, um es zu behalten.",
+  "ssoSetup.certificate": "Signaturzertifikat {subject}, gültig bis {date}",
+  "ssoSetup.enable": "Einschalten",
+  "ssoSetup.enableHint":
+    "Der Test war erfolgreich. Schalte die Verbindung ein, damit deine Leute zu deinem Identitätsanbieter geleitet werden.",
+  "ssoSetup.domains": "Domains",
+  "ssoSetup.domainsHint":
+    "Adressen verifizierter Domains werden zu deinem Identitätsanbieter geleitet. Lege den angezeigten TXT-Eintrag an und verifiziere dann.",
+  "ssoSetup.addDomain": "Domain hinzufügen",
+  "ssoSetup.domain": "Domain",
+  "ssoSetup.verified": "Verifiziert",
+  "ssoSetup.unverified": "Nicht verifiziert",
+  "ssoSetup.recordName": "Name des TXT-Eintrags",
+  "ssoSetup.recordValue": "Wert des TXT-Eintrags",
+  "ssoSetup.verify": "{domain} verifizieren",
+  "ssoSetup.scim": "Provisionierung (SCIM 2.0)",
+  "ssoSetup.scimHint":
+    "Lass deinen Identitätsanbieter Personen und Gruppen anlegen, ändern und deaktivieren.",
+  "ssoSetup.scimCreate": "SCIM-Token erstellen",
+  "ssoSetup.scimUrl": "SCIM-Basis-URL",
+  "ssoSetup.scimShown":
+    "SCIM-Token für deinen Identitätsanbieter. Er wird nur einmal angezeigt.",
+  "ssoSetup.enforced":
+    "Deine Leute melden sich nur noch per Single Sign-on an.",
   "signIn.passkeyFailed": "Der Passkey wurde nicht akzeptiert.",
   "signIn.cancelled": "Die Passkey-Abfrage wurde abgebrochen.",
   "signIn.unsupported": "Dieser Browser unterstützt keine Passkeys.",

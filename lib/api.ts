@@ -29,6 +29,8 @@ export class ApiError extends Error {
 interface Options {
   method?: "GET" | "POST" | "PUT" | "DELETE"
   body?: unknown
+  /** `Authorization` header (the token of an SSO setup link). */
+  authorization?: string
 }
 
 async function host(): Promise<string> {
@@ -47,6 +49,7 @@ async function request(path: string, options: Options): Promise<Response> {
   if (jar.length > 0)
     headers.cookie = jar.map((c) => `${c.name}=${c.value}`).join("; ")
   if (options.body !== undefined) headers["content-type"] = "application/json"
+  if (options.authorization) headers.authorization = options.authorization
   return fetch(`${API_URL}/login/v1${path}`, {
     method: options.method ?? "GET",
     headers,
@@ -72,6 +75,18 @@ async function parse<T>(response: Response): Promise<T> {
 /** Calls the sign-in API. */
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
   return parse<T>(await request(path, options))
+}
+
+/** Calls the SSO setup API with the token of a setup link (enterprise SSO). */
+export async function setupApi<T>(
+  token: string,
+  path: string,
+  options: Omit<Options, "authorization"> = {}
+): Promise<T> {
+  return api<T>(`/sso-setup${path}`, {
+    ...options,
+    authorization: `Bearer ${token}`,
+  })
 }
 
 /** Like {@link api} for pages: without a session people sign in first. */

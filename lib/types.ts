@@ -146,5 +146,44 @@ export type FormState =
       sent?: boolean
       link?: string | null
       totp?: { secret: string; qr: string }
+      /** A secret shown once (SSO setup: SCIM token). */
+      secret?: { label: string; value: string }
     }
   | undefined
+
+/** What an SSO setup link shows (enterprise SSO, opngw ADR-0109). */
+export interface SsoSetup {
+  organization: string
+  connection: {
+    name: string
+    enabled: boolean
+    enforcement: "fallback" | "sso_only"
+    has_secret: boolean
+    config:
+      | { protocol: "saml"; entity_id: string; sso_url: string }
+      | { protocol: "oidc"; issuer: string; client_id: string }
+    last_test: {
+      at: string
+      ok: boolean
+      subject: string | null
+      email: string | null
+      groups: string[] | null
+      error: string | null
+    } | null
+  } | null
+  service: {
+    entity_id: string
+    acs_url: string
+    redirect_uri: string
+    metadata: string
+  }
+  certificates: { subject: string; fingerprint: string; not_after: string }[]
+  domains: {
+    domain: string
+    record_name: string
+    record_value: string
+    verified_at: string | null
+  }[]
+  scim_url: string | null
+  scim_tokens: { id: string; name: string; expires_at: string }[]
+}

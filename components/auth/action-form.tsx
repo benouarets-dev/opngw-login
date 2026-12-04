@@ -152,6 +152,20 @@ export function FormResult({ state }: { state: FormState }) {
         </AlertDescription>
       </Alert>
     )
+  if (state.secret)
+    return (
+      <Alert role="status">
+        <AlertDescription className="flex flex-col gap-2">
+          <span>{state.secret.label}</span>
+          <span className="flex w-full items-center gap-2 rounded-md border bg-muted/50 px-2 py-1.5">
+            <code className="flex-1 font-mono text-xs break-all text-foreground select-all">
+              {state.secret.value}
+            </code>
+            <CopyButton value={state.secret.value} />
+          </span>
+        </AlertDescription>
+      </Alert>
+    )
   if (state.link)
     return (
       <Alert role="status">
